@@ -27,7 +27,6 @@ function createGrid() {
 
     const squareAmountPerSide = getNumberOfSquaresPerSide();
     const squareSize = 960 / squareAmountPerSide;
-    let color = [];
 
     for (let i = 0; i < squareAmountPerSide * squareAmountPerSide; i++) {
         const square = document.createElement("div");
@@ -36,11 +35,18 @@ function createGrid() {
         square.style.width = `${squareSize}px`;
         square.style.height = `${squareSize}px`;
 
-        
+        let opacity = 0;
+
         square.addEventListener("mouseenter", () => {
-            color = [Math.floor(Math.random() * 255) + 1, Math.floor(Math.random() * 255) + 1, Math.floor(Math.random() * 255) + 1];
-            square.style.backgroundColor = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
-        })
+            const red = Math.floor(Math.random() * 256);
+            const green = Math.floor(Math.random() * 256);
+            const blue = Math.floor(Math.random() * 256);
+            opacity += 0.1;
+            if (opacity > 1) {
+                opacity = 1;
+            }
+            square.style.backgroundColor = `rgb(${red} ${green} ${blue} / ${opacity})`;
+        });
         container.appendChild(square);
     }
 }
